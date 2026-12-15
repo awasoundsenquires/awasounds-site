@@ -210,10 +210,11 @@ h1,h2,h3,h4{font-family:var(--ff-display);font-weight:600;line-height:1.02;lette
 
 /* ---------- SVS hero wrap (contact + roster intro) ---------- */
 .svs-wrap{position:relative;width:100%;overflow:hidden;background:#050508;display:flex;flex-direction:column;align-items:center}
-.svs-wrap>video{width:auto;max-width:280px;height:auto;max-height:200px;object-fit:contain;display:block;margin:20px auto 10px;opacity:.85}
+.svs-wrap{padding-top:clamp(28px,5vw,56px)}
+.svs-wrap>video{width:min(88vw,560px);max-width:560px;height:auto;max-height:340px;object-fit:contain;display:block;margin:0 auto clamp(16px,3vw,28px);opacity:.92}
 .svs-ticker{position:relative;width:100%;overflow:hidden;padding:14px 0;border-top:1px solid rgba(255,255,255,.08)}
 .svs-ticker span{display:inline-block;white-space:nowrap;font-family:var(--ff-display);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75);animation:marq 36s linear infinite}
-@media(max-width:640px){.svs-wrap>video{max-width:160px;max-height:140px}}
+@media(max-width:640px){.svs-wrap>video{max-width:300px;max-height:200px}}
 
 /* ---------- Section shell ---------- */
 section{position:relative;z-index:1}
