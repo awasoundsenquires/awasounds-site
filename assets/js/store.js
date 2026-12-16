@@ -1,4 +1,4 @@
-/* AWA SOUNDS — Beat Store (data-driven, BeatStars-style + 3-mode view toggle)
+/* AWA SOUNDS, Beat Store (data-driven, BeatStars-style + 3-mode view toggle)
    View modes: grid (default) → list (waveform bar) → viz (animated waveform)
    Filter bar: genre tag chips above the list.
    Waveform: seeded deterministic bars; gold progress fill during playback;
@@ -465,7 +465,7 @@
     const L=CFG.licenses[key];
     if (link) { window.open(link,"_blank","noopener"); closeLicense(); setTimeout(()=>showCoverUpsell(currentBeat),1200); return; }
     const to=CFG.enquiryEmail||"awasoundsenquires@gmail.com";
-    const subj=encodeURIComponent(`Beat enquiry — ${currentBeat.title} (${L.name})`);
+    const subj=encodeURIComponent(`Beat enquiry, ${currentBeat.title} (${L.name})`);
     const body=encodeURIComponent(`Hi Awa Sounds,\n\nI'd like the ${L.name} license for "${currentBeat.title}" (Prod. ${currentBeat.producer}).\n\nName:\nArtist name:\n\nThanks.`);
     window.location.href=`mailto:${to}?subject=${subj}&body=${body}`;
     closeLicense(); setTimeout(()=>showCoverUpsell(currentBeat),800);

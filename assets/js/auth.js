@@ -1,4 +1,4 @@
-/* AWA SOUNDS — auth + account layer (client-side Supabase)
+/* AWA SOUNDS, auth + account layer (client-side Supabase)
    Requires: config.js and the Supabase UMD build loaded before this file.
    Exposes window.AWAAuth for store.js / account.js. Degrades to a no-op
    (features hidden) when Supabase keys are not yet set in config.js. */
@@ -124,7 +124,7 @@
       el.textContent = "My Studio";
       el.onclick = null;
     }
-    // Sync mobile drawer — add Insider CTA or My Account link
+    // Sync mobile drawer, add Insider CTA or My Account link
     const navLinks = document.querySelector(".nav-links");
     if (navLinks) {
       let mobileAcct = navLinks.querySelector(".nav-mobile-account");
@@ -170,7 +170,7 @@
           </label>
           <label class="auth-newsletter" style="display:none;flex-direction:row;align-items:flex-start;gap:8px;background:rgba(217,195,143,.07);border:1px solid rgba(217,195,143,.2);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:11.5px;color:#8888aa;line-height:1.5">
             <input type="checkbox" name="newsletter" checked style="margin-top:2px;flex:0 0 auto;accent-color:#d9c38f">
-            <span>Keep me updated — promo codes, beat drops, auction reminders and exclusive discounts. No spam, unsubscribe any time.</span>
+            <span>Keep me updated, promo codes, beat drops, auction reminders and exclusive discounts. No spam, unsubscribe any time.</span>
           </label>
           <p class="auth-error" role="alert"></p>
           <button type="submit" class="btn btn-primary auth-submit">Sign in</button>

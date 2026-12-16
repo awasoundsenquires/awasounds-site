@@ -1,4 +1,4 @@
-/* AWA SOUNDS — Vault Drop auction engine + presence system */
+/* AWA SOUNDS, Vault Drop auction engine + presence system */
 (function () {
   "use strict";
 
@@ -238,7 +238,7 @@
     if (panel) {
       const itemCode = a.item_code ? `<span style="font-size:12px;color:var(--faint);font-family:monospace">${a.item_code}</span>` : "";
       panel.innerHTML = `
-        <div class="item-type-badge">${itemTypeBadge(a.item_type)} — 1 of 1 ${itemCode}</div>
+        <div class="item-type-badge">${itemTypeBadge(a.item_type)}, 1 of 1 ${itemCode}</div>
         <h2 class="item-title">${a.title}</h2>
         ${a.image_url ? `<img src="${a.image_url}" alt="${a.title}" class="item-img"/>` : '<div class="item-img-ph"></div>'}
         ${a.preview_url && a.item_type==="beat" ? `<div class="item-audio"><audio controls src="${a.preview_url}" class="audio-player"></audio><span class="audio-label">Preview (tagged)</span></div>` : ""}
@@ -287,7 +287,7 @@
     const cnt     = $("#bid-count");
     if (bidCr)  bidCr.textContent  = credits + " cr";
     if (bidGBP) bidGBP.textContent = "£" + creditsToGBP(credits, a.credit_rate) + " GBP";
-    if (leader) leader.textContent = a.winning_bid ? "Someone is winning" : "No bids yet — be first";
+    if (leader) leader.textContent = a.winning_bid ? "Someone is winning" : "No bids yet, be first";
     if (cnt)    api(`bids?auction_id=eq.${a.id}&select=id`).then(r => { if(cnt) cnt.textContent = r?.length||0; });
   }
 
@@ -328,7 +328,7 @@
     if (presenceState.mode === "bidder") {
       panel.style.display = "flex";
       panel.innerHTML = `
-        <p><b>You're in Bidder Mode</b> — place a bid every 60s to keep your slot.</p>
+        <p><b>You're in Bidder Mode</b>, place a bid every 60s to keep your slot.</p>
         <button class="btn btn-ghost btn-sm" id="demote-btn">Return to viewer</button>`;
       panel.querySelector("#demote-btn").addEventListener("click", async () => {
         await rpc("demote_to_viewer", { p_auction_id: auctionId });
@@ -347,7 +347,7 @@
       panel.style.display = "flex";
       panel.className     = "mode-panel";
       panel.innerHTML     = `
-        <p>You're watching. <b>Enter Bidder Mode</b> to place bids — limited to ${MAX_BIDDERS} active bidders.</p>
+        <p>You're watching. <b>Enter Bidder Mode</b> to place bids, limited to ${MAX_BIDDERS} active bidders.</p>
         <button class="btn btn-gold btn-sm" id="enter-bidder-btn">Enter Bidder Mode</button>`;
       panel.querySelector("#enter-bidder-btn").addEventListener("click", async () => {
         const res = await rpc("request_bidder_mode", { p_auction_id: auctionId, p_max_bidders: MAX_BIDDERS });
@@ -444,7 +444,7 @@
         const bidAmt   = parseInt(input?.value) || 0;
         const totalCost = bidAmt + a.bid_fee;
         if (bidAmt < minBid)           { showBidError(`Minimum bid is ${minBid} cr`); return; }
-        if (userBalance < totalCost)   { showBidError(`Need ${totalCost} cr — you have ${userBalance} cr.`); return; }
+        if (userBalance < totalCost)   { showBidError(`Need ${totalCost} cr, you have ${userBalance} cr.`); return; }
         btn.textContent = "Placing…"; btn.disabled = true;
         const result = await rpc("place_bid", { p_auction_id: a.id, p_bid_amount: bidAmt });
         btn.disabled = false; btn.textContent = "Bid";
@@ -466,13 +466,13 @@
         } else {
           const msgs = {
             insufficient_credits: "Not enough credits.",
-            bid_too_low:          `Bid too low — minimum is ${result.minimum} cr.`,
+            bid_too_low:          `Bid too low, minimum is ${result.minimum} cr.`,
             auction_ended:        "Auction has ended.",
             auction_not_live:     "Auction is not live.",
             not_authenticated:    "Please sign in.",
             not_in_bidder_mode:   "Enter Bidder Mode first."
           };
-          showBidError(msgs[result?.error] || "Bid failed — try again.");
+          showBidError(msgs[result?.error] || "Bid failed, try again.");
         }
       });
     }
@@ -594,7 +594,7 @@
             </div>
             <div class="pq-info">
               <div class="pq-name">${q.title}</div>
-              <div class="pq-meta">${isLive?'<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> LIVE NOW':isSold?'<img class="aw-ico" src="/assets/img/icons/check.png" alt=""> Sold — '+q.winning_bid+" cr":isPassed?"Passed":"Queued"}</div>
+              <div class="pq-meta">${isLive?'<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> LIVE NOW':isSold?'<img class="aw-ico" src="/assets/img/icons/check.png" alt=""> Sold, '+q.winning_bid+" cr":isPassed?"Passed":"Queued"}</div>
             </div>
             ${isLive?'<div class="pq-live-dot"></div>':""}
           </div>`;
@@ -608,7 +608,7 @@
     if (panel) {
       panel.innerHTML = `
         <div class="item-type-badge pq-badge">
-          Product ${item.position} of ${sessionQueue.length} — <span class="pq-badge-type">${itemTypeBadge(item.item_type)}</span>
+          Product ${item.position} of ${sessionQueue.length}, <span class="pq-badge-type">${itemTypeBadge(item.item_type)}</span>
           ${item.item_code ? `<span style="font-family:monospace;font-size:11px;margin-left:6px;opacity:.5">${item.item_code}</span>` : ""}
         </div>
         <h2 class="item-title">${item.title}</h2>
@@ -634,7 +634,7 @@
         if (!snipeBannerShown && h === 0 && m === 0 && s <= 60) {
           snipeBannerShown = true;
           const warn = $("#snipe-warning");
-          if (warn) { warn.style.display = "flex"; warn.innerHTML = '<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> Last 60 seconds — new bids reset the clock!'; }
+          if (warn) { warn.style.display = "flex"; warn.innerHTML = '<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> Last 60 seconds, new bids reset the clock!'; }
         }
         updateItemPrice(item, auctionId);
       },
@@ -677,7 +677,7 @@
     const leader  = $("#bid-leader");
     if (bidCr)  bidCr.textContent  = (item.winning_bid || item.starting_bid) + " cr";
     if (bidGBP) bidGBP.textContent = "£" + creditsToGBP(item.winning_bid || item.starting_bid, currentAuction?.credit_rate || 10) + " GBP";
-    if (leader) leader.textContent = item.winning_bid ? "Someone is winning" : "No bids yet — be first";
+    if (leader) leader.textContent = item.winning_bid ? "Someone is winning" : "No bids yet, be first";
     const minBidEl = $("#min-bid");
     if (minBidEl) minBidEl.textContent = minBid;
   }
@@ -709,7 +709,7 @@
       const bidAmt    = parseInt(input?.value) || 0;
       const totalCost = bidAmt + bidFee;
       if (bidAmt < minBid)          { showBidError(`Minimum bid is ${minBid} cr`); return; }
-      if (userBalance < totalCost)  { showBidError(`Need ${totalCost} cr — you have ${userBalance} cr.`); return; }
+      if (userBalance < totalCost)  { showBidError(`Need ${totalCost} cr, you have ${userBalance} cr.`); return; }
       newBtn.textContent = "Placing…"; newBtn.disabled = true;
       const result = await rpc("place_bid", {
         p_auction_id:    auctionId,
@@ -725,7 +725,7 @@
           item.extended_until = result.new_close;
           liveItem = item;
           const warn = $("#snipe-warning");
-          if (warn) { warn.style.display = "flex"; warn.innerHTML = '<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> Bid in last 60s — clock reset to 60s!'; setTimeout(() => warn.style.display = "none", 8000); }
+          if (warn) { warn.style.display = "flex"; warn.innerHTML = '<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> Bid in last 60s, clock reset to 60s!'; setTimeout(() => warn.style.display = "none", 8000); }
         }
         item.winning_bid = bidAmt;
         minBid = bidAmt + item.bid_increment;
@@ -739,12 +739,12 @@
         const msgs = {
           insufficient_credits: "Not enough credits.",
           bid_too_low:          `Minimum is ${result?.minimum} cr.`,
-          item_not_live:        "This product is no longer live — it may have advanced.",
+          item_not_live:        "This product is no longer live, it may have advanced.",
           item_expired:         "Time ran out on this product.",
           not_authenticated:    "Please sign in.",
           not_in_bidder_mode:   "Enter Bidder Mode first."
         };
-        showBidError(msgs[result?.error] || "Bid failed — try again.");
+        showBidError(msgs[result?.error] || "Bid failed, try again.");
       }
     });
   }
@@ -811,7 +811,7 @@
       } catch(e) {}
     }
 
-    // Polling fallback — every 6s
+    // Polling fallback, every 6s
     setInterval(() => {
       if (!currentAuction || !["live","closing"].includes(currentAuction.status)) return;
 
@@ -836,7 +836,7 @@
             if (fresh.extended_until && fresh.extended_until !== liveItem.extended_until) {
               liveItem.extended_until = fresh.extended_until;
               const warn = $("#snipe-warning");
-              if (warn) { warn.style.display = "flex"; warn.innerHTML = '<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> Bid in last 60s — clock reset to 60s!'; setTimeout(() => warn.style.display = "none", 8000); }
+              if (warn) { warn.style.display = "flex"; warn.innerHTML = '<img class="aw-ico" src="/assets/img/icons/bolt.png" alt=""> Bid in last 60s, clock reset to 60s!'; setTimeout(() => warn.style.display = "none", 8000); }
             }
           });
       } else {

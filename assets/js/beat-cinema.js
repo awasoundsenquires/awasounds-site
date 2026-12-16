@@ -1,4 +1,4 @@
-/* beat-cinema.js — scroll-world config for the Beat Store page
+/* beat-cinema.js, scroll-world config for the Beat Store page
    Mounts on #beat-world. Requires cinematic-engine.js loaded first. */
 (function () {
   if (typeof window.mountScrollWorld !== 'function') return;
@@ -24,7 +24,7 @@
         accent:  '#d9c38f',
         eyebrow: 'Awa Sounds Production',
         title:   "This isn't\na catalogue.",
-        body:    "It's a sound waiting for the right artist. Every beat in this store was made in-house — no loops, no stock, no licensing to six other artists. Find yours.",
+        body:    "It's a sound waiting for the right artist. Every beat in this store was made in-house, no loops, no stock, no licensing to six other artists. Find yours.",
         tags:    ['MP3 Lease', 'WAV Lease', 'Trackout', 'Exclusive'],
         cta: {
                 primary:   { label: 'Get a Custom Beat', href: 'contact.html?reason=custom-beat#demo-form' },

@@ -1,4 +1,4 @@
-/* AWA SOUNDS — Last Drop social proof toasts
+/* AWA SOUNDS, Last Drop social proof toasts
    Shows recent purchase activity to build FOMO & trust.
    Fires 3-5 times per session, 12s apart, auto-dismisses after 5s. */
 (function () {

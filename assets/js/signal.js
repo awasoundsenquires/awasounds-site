@@ -1,4 +1,4 @@
-/* AWA SOUNDS — The Signal (signal.js)
+/* AWA SOUNDS, The Signal (signal.js)
    Public link-in-bio renderer for signal.html?u=USERNAME
    Reads signal_pages + profiles from Supabase. No auth required for viewing. */
 (function () {

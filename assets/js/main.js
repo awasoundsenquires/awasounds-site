@@ -1,11 +1,11 @@
-/* AWA SOUNDS — interactions (no dependencies) */
+/* AWA SOUNDS, interactions (no dependencies) */
 (function () {
   "use strict";
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  /* Preloader — skip on return visits in the same session; only show on first load */
+  /* Preloader, skip on return visits in the same session; only show on first load */
   const hidePreload = () => { const p = $(".preload"); if (p) p.classList.add("done"); };
   try {
     if (sessionStorage.getItem("awa_visited")) {
@@ -42,7 +42,7 @@
     $$(".nav-links a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
   }
 
-  /* Scroll direction — drives the reversed reveal on the way up */
+  /* Scroll direction, drives the reversed reveal on the way up */
   let lastY = window.scrollY;
   document.body.classList.add("dir-down");
   window.addEventListener("scroll", () => {
@@ -55,7 +55,7 @@
     }
   }, { passive: true });
 
-  /* Reveal on scroll — bidirectional: replays entering, reverses leaving (locked loop) */
+  /* Reveal on scroll, bidirectional: replays entering, reverses leaving (locked loop) */
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => e.target.classList.toggle("in", e.isIntersecting));
   }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
@@ -134,7 +134,7 @@
     }, { passive: true });
   }
 
-  /* Audio toggle — controls hero video sound */
+  /* Audio toggle, controls hero video sound */
   const toggle = $(".audio-toggle"), vid = $(".hero-media video");
   if (toggle && vid) {
     toggle.classList.add("muted");
@@ -145,7 +145,7 @@
     });
   }
 
-  /* Demo play buttons — visual feedback only (placeholder for real audio) */
+  /* Demo play buttons, visual feedback only (placeholder for real audio) */
   $$("[data-play]").forEach(el => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
@@ -271,7 +271,7 @@
       if (navLinks.classList.contains("open")) navLinks.classList.remove("open");
     }));
 
-    /* Signal link — go to account page then select Signal tab */
+    /* Signal link, go to account page then select Signal tab */
     const sigLink = menu.querySelector('[href="account.html#signal"]');
     if (sigLink) {
       sigLink.addEventListener("click", (e) => {
@@ -280,6 +280,74 @@
         sessionStorage.setItem("awa_open_tab", "signal");
       });
     }
+  })();
+
+
+  /* Simpler header: fewer links, one "More" menu, clear Insider button */
+  (function simplifyNav() {
+    const nl = $(".nav-links");
+    if (!nl) return;
+    const info = {
+      "cover-store.html": ["Cover Art", "Release-ready artwork"],
+      "vault-drop.html":  ["Vault Drop", "The latest limited drop"],
+      "gallery.html":     ["Gallery", "The visual world of Awa"],
+      "contact.html":     ["Contact", "Submit a demo or get in touch"]
+    };
+    const order = Object.keys(info), found = [];
+    $$("a", nl).forEach(a => {
+      if (a.closest(".awa-tools-wrap")) return;
+      const h = (a.getAttribute("href") || "").split("#")[0];
+      if (order.includes(h)) { found.push(h); a.remove(); }
+      else if (h === "index.html") a.remove();
+    });
+    if (found.length) {
+      const wrap = document.createElement("div");
+      wrap.className = "awa-tools-wrap";
+      wrap.innerHTML = '<button class="awa-tools-btn" aria-expanded="false" aria-haspopup="true">More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="awa-tools-menu" role="menu">' +
+        order.filter(h => found.includes(h)).map(h => '<a href="' + h + '" role="menuitem"><span><b>' + info[h][0] + '</b><small>' + info[h][1] + '</small></span></a>').join("") + '</div>';
+      nl.appendChild(wrap);
+      const btn = wrap.querySelector(".awa-tools-btn"), menu = wrap.querySelector(".awa-tools-menu");
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        $$(".awa-tools-menu.open").forEach(x => { if (x !== menu) x.classList.remove("open"); });
+        const open = menu.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+      menu.addEventListener("click", e => e.stopPropagation());
+      $$("a", menu).forEach(a => a.addEventListener("click", () => { if (nl.classList.contains("open")) nl.classList.remove("open"); }));
+    }
+    $$(".nav-right .btn-inner").forEach(b => { b.textContent = "Become an Insider"; b.setAttribute("href", "account.html#membership"); });
+  })();
+
+  /* Video bands carry one clear next step */
+  (function bandLinks() {
+    const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
+    const D = ["Submit your demo", "contact.html"];
+    const map = {
+      "index": [["Book the studio","studio.html"],["About the label","about.html"],["Hear the releases","releases.html"],["Meet the roster","roster.html"],["Browse cover art","cover-store.html"],["See the Vault Drop","vault-drop.html"],["Meet the roster","roster.html"],D],
+      "about": [["Book the studio","studio.html"],["Meet the roster","roster.html"],D],
+      "roster": [["Hear the releases","releases.html"],D],
+      "releases": [["Meet the artists","roster.html"],["Browse the beats","beat-store.html"]],
+      "beat-store": [["Browse the beats","#beat-list"],["See licensing","licensing.html"],["Try Lyric Studio","lyric-studio.html"]],
+      "gallery": [["Book the studio","studio.html"],["Browse cover art","cover-store.html"]],
+      "contact": [["Book the studio","studio.html"],["Hear the latest releases","releases.html"]],
+      "studio": [["Book a session","contact.html"],["Hear the label","releases.html"]]
+    };
+    const list = map[page];
+    if (!list) return;
+    const st = document.createElement("style");
+    st.textContent = ".svs .svs-cta{position:absolute;left:0;right:0;bottom:20px;text-align:center;z-index:3;pointer-events:none}.svs .svs-cta a{pointer-events:auto;display:inline-block;padding:10px 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(5,5,8,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e8eaf0;text-decoration:none;transition:border-color .25s,background .25s}.svs .svs-cta a:hover,.svs .svs-cta a:focus-visible{border-color:rgba(255,255,255,.7);background:rgba(20,20,26,.8)}.svs .svs-label{padding-bottom:34px}@media(max-width:640px){.svs{height:200px!important}.svs .svs-cta{bottom:14px}}";
+    document.head.appendChild(st);
+    $$(".svs").forEach((band, i) => {
+      const item = list[Math.min(i, list.length - 1)];
+      band.removeAttribute("aria-hidden");
+      const v = band.querySelector("video"); if (v) v.setAttribute("aria-hidden", "true");
+      const d = document.createElement("div");
+      d.className = "svs-cta";
+      d.innerHTML = '<a href="' + item[1] + '">' + item[0] + '</a>';
+      band.appendChild(d);
+    });
   })();
 
   /* Pause off-screen autoplay ambient videos to save CPU / bandwidth */

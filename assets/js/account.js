@@ -1,4 +1,4 @@
-/* AWA SOUNDS — My Studio (account.js v2)
+/* AWA SOUNDS, My Studio (account.js v2)
    Profile banner/avatar, posts, likes, The Signal editor, + original functionality.
    Requires config.js + auth.js (AWAAuth) loaded first. */
 (function () {
@@ -163,7 +163,7 @@
       $("#acc-upsell-btn").addEventListener("click", startMembership);
     }
 
-    /* Streak (placeholder — will be a real streak table later) */
+    /* Streak (placeholder, will be a real streak table later) */
     const sv = $("#streak-value");
     if (sv) sv.textContent = "1";
   }
@@ -405,7 +405,7 @@
   const composerNote = $("#post-composer-note");
   const member = () => AWAAuth.isMember();
 
-  /* Image label — hide for free users */
+  /* Image label, hide for free users */
   document.getElementById("image-upload-label").style.display = member() ? "" : "none";
   AWAAuth.onChange && AWAAuth.onChange(() => {
     document.getElementById("image-upload-label").style.display = AWAAuth.isMember() ? "" : "none";
@@ -568,7 +568,7 @@
     const rows = items.map(it => {
       const b = beatById(it.beat_id);
       return `<li data-beat="${it.beat_id}"><span>${b ? esc(b.title) : it.beat_id}</span><button class="pl-remove" aria-label="Remove">&times;</button></li>`;
-    }).join("") || `<li class="pl-empty">Empty &mdash; add beats from the store.</li>`;
+    }).join("") || `<li class="pl-empty">Empty, add beats from the store.</li>`;
     el.innerHTML = `<div class="pl-head"><b>${esc(pl.name)}</b><div><span class="pl-count">${items.length} beat${items.length === 1 ? "" : "s"}</span><button class="pl-del">Delete</button></div></div><ul class="pl-items">${rows}</ul>`;
     el.querySelector(".pl-del").addEventListener("click", async () => {
       if (!confirm("Delete playlist \"" + pl.name + "\"?")) return;
@@ -643,7 +643,7 @@
         const sign = r.amount > 0 ? "+" : "";
         const cls  = r.amount > 0 ? "cr-pos" : "cr-neg";
         const date = new Date(r.created_at).toLocaleDateString("en-GB", { day:"2-digit", month:"short", year:"numeric" });
-        return `<tr><td>${date}</td><td>${esc(r.reason || "&mdash;")}</td><td class="${cls}">${sign}${r.amount} cr</td></tr>`;
+        return `<tr><td>${date}</td><td>${esc(r.reason || "-")}</td><td class="${cls}">${sign}${r.amount} cr</td></tr>`;
       }).join("")
     }</tbody></table>`;
   }

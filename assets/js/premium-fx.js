@@ -1,5 +1,5 @@
 /* =============================================================================
-   premium-fx.js — site-wide premium animation layer for awasounds.com
+   premium-fx.js, site-wide premium animation layer for awasounds.com
    Auto-initialises on DOMContentLoaded. Requires GSAP + ScrollTrigger (already
    loaded on every page). Respects prefers-reduced-motion throughout.
    ============================================================================= */
@@ -165,7 +165,7 @@
     });
   }
 
-  /* ── 7. EQ bar animation — hover trigger (Mind rec #2) ──────────────────── */
+  /* ── 7. EQ bar animation, hover trigger (Mind rec #2) ──────────────────── */
   function initEQ() {
     if (reduce) return;
     document.querySelectorAll('.artist').forEach(card => {

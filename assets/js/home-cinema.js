@@ -1,6 +1,6 @@
-/* home-cinema.js — scroll-world config for the Awa Sounds home page
+/* home-cinema.js, scroll-world config for the Awa Sounds home page
    Mounts on #home-world. Requires cinematic-engine.js loaded first.
-   Single section: atmospheric void intro — label content follows immediately */
+   Single section: atmospheric void intro, label content follows immediately */
 (function () {
   if (typeof window.mountScrollWorld !== 'function') return;
   var el = document.getElementById('home-world');

@@ -1,4 +1,4 @@
-/* about-cinema.js — scroll-world config for the About page
+/* about-cinema.js, scroll-world config for the About page
    Mounts on #about-world. Requires cinematic-engine.js loaded first. */
 (function () {
   if (typeof window.mountScrollWorld !== 'function') return;

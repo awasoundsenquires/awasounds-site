@@ -1,17 +1,17 @@
 /* ============================================================================
-   cinematic-engine.js — enhanced scroll cinema (drop-in for scrub-engine.js)
+   cinematic-engine.js, enhanced scroll cinema (drop-in for scrub-engine.js)
    ----------------------------------------------------------------------------
    KEY IMPROVEMENT over scrub-engine.js:
-   · Direct video URLs — no blob preload wait. Seeking works within ~2s of page
-     load instead of waiting for full file download (was 10–30s on slow links).
+   · Direct video URLs, no blob preload wait. Seeking works within ~2s of page
+     load instead of waiting for full file download (was 10-30s on slow links).
      Modern browsers issue byte-range requests; CloudFront + S3 both support this.
-   · Canvas frame buffer — draws last rendered frame on canvas so the scene never
+   · Canvas frame buffer, draws last rendered frame on canvas so the scene never
      flashes black between seeks. Falls back silently if CORS isn't configured.
-   · Ken Burns CSS on stills — premium slow zoom-drift animation while video loads.
+   · Ken Burns CSS on stills, premium slow zoom-drift animation while video loads.
    · All other scrub-engine features preserved: lerp, seek coalescing, crossfade,
      particles, mobile handling, reduced-motion, navigation, copy panels, etc.
 
-   USAGE — identical to scrub-engine.js:
+   USAGE, identical to scrub-engine.js:
      window.mountScrollWorld(el, config)
    ============================================================================ */
 
@@ -173,7 +173,7 @@ function mountScrollWorld(container, config) {
 
     // Try crossorigin so canvas.drawImage can work (server may or may not allow)
     v.crossOrigin = 'anonymous';
-    v.src = url;  // direct URL — byte-range seeks work immediately after metadata
+    v.src = url;  // direct URL, byte-range seeks work immediately after metadata
 
     v.addEventListener('loadedmetadata', () => {
       // Initialise canvas size now we know video dimensions
@@ -188,7 +188,7 @@ function mountScrollWorld(container, config) {
       // Draw last-rendered frame to canvas so there's no black flash on next seek
       if (s.ctx) {
         try { s.ctx.drawImage(v, 0, 0, s.canvas.width, s.canvas.height); }
-        catch(e) { s.ctx = null; }  // CORS blocked — degrade silently
+        catch(e) { s.ctx = null; }  // CORS blocked, degrade silently
       }
       s.el.classList.add('has-clip');
     });
@@ -302,7 +302,7 @@ function mountScrollWorld(container, config) {
   window.addEventListener('pointerdown', onFirstGesture, { once:true, passive:true });
   window.addEventListener('touchstart',  onFirstGesture, { once:true, passive:true });
 
-  // particles removed — bubble effect disabled per design decision
+  // particles removed, bubble effect disabled per design decision
   window.addEventListener('scroll',  () => { if(!ticking){ticking=true;requestAnimationFrame(read);} }, { passive:true });
 
   function onResize() { if (coarse && window.innerWidth===laidOutW) return; layout(); }
@@ -342,7 +342,7 @@ function seedParticles(host, reduce) {
   }
 }
 
-// ---- CSS injection — same as scrub-engine + canvas + ken-burns ----
+// ---- CSS injection, same as scrub-engine + canvas + ken-burns ----
 function injectCinemaCSS() {
   if (document.getElementById('sw-css')) return;
 
@@ -421,7 +421,7 @@ function injectCinemaCSS() {
     100%{transform:scale(1.07) translate(-0.4%,0.2%)}
   }
 
-  /* Canvas frame buffer — sits above video, shows last rendered frame */
+  /* Canvas frame buffer, sits above video, shows last rendered frame */
   .sw-scene__canvas{
     position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;z-index:2;opacity:0;transition:opacity .3s;
@@ -502,7 +502,7 @@ function injectCinemaCSS() {
   @keyframes sw-wheel{
     0%{opacity:0;top:6px} 40%{opacity:1} 100%{opacity:0;top:17px}
   }
-  /* cinema exit — fade & disable all fixed layers once user scrolls past the track */
+  /* cinema exit, fade & disable all fixed layers once user scrolls past the track */
   .sw-root.sw-exited .sw-sky,.sw-root.sw-exited .sw-stage,.sw-root.sw-exited .sw-copylayer,
   .sw-root.sw-exited .sw-scrollbar,.sw-root.sw-exited .sw-topbar,.sw-root.sw-exited .sw-route,
   .sw-root.sw-exited .sw-hint{opacity:0;pointer-events:none}

@@ -1,4 +1,4 @@
-/* AWA SOUNDS — CMS reader (public side)
+/* AWA SOUNDS, CMS reader (public side)
    Pulls the beat catalogue and editable text blocks from Supabase so the
    admin panel can change them with no code. Falls back to config.js when
    Supabase is not configured or a fetch fails, so the site always renders.

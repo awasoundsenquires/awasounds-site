@@ -1,6 +1,6 @@
-/* AWA SOUNDS — Scroll Cinema
+/* AWA SOUNDS, Scroll Cinema
    Doctrine: restraint as power. Weight before speed.
-   One thing moves at a time. Chrome headlines emerge — never slide.
+   One thing moves at a time. Chrome headlines emerge, never slide.
    Gold is the interrupt. Stillness is the premium signal.
 */
 (function () {

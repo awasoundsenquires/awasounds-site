@@ -1,4 +1,4 @@
-/* AWA SOUNDS — Cover Art store v4
+/* AWA SOUNDS, Cover Art store v4
 Features:
 - Pair card display (clean | titled side-by-side always visible in grid)
 - Cinema scroll rail (horizontal film strip pinned by GSAP, driven by scroll)
@@ -38,7 +38,7 @@ let likeSet = new Set();
 let activeSeries = "all";
 
 /* ═══════════════════════════════════════════════════════════════════════════
-CSS — pair cards + cinema rail + series filter + lightbox + pack viewer
+CSS, pair cards + cinema rail + series filter + lightbox + pack viewer
 ═══════════════════════════════════════════════════════════════════════════ */
 const STYLE = `
 /* ── Cinema Rail ──────────────────────────────────────────────────────────── */
@@ -713,7 +713,7 @@ else if (c.price >= 35 && CFG.coverPremiumPayLink) globalLink = CFG.coverPremium
 else if (c.price >= 25 && CFG.coverAnimatedPayLink) globalLink = CFG.coverAnimatedPayLink;
 if (globalLink) { window.open(globalLink, "_blank", "noopener"); return; }
 const to = CFG.enquiryEmail || "awasoundsenquires@gmail.com";
-const subj = encodeURIComponent(`Cover art enquiry — ${c.title}`);
+const subj = encodeURIComponent(`Cover art enquiry, ${c.title}`);
 const body = encodeURIComponent(`Hi Awa Sounds,\n\nI'd like to buy the "${c.title}" cover (${c.sub}).\n\nName:\nRelease title:\n\nThanks.`);
 window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
 }
@@ -811,7 +811,7 @@ if (pv && pv.classList.contains("open") && e.key === "Escape") closePackViewer()
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
-Album Pack Card — wire "View Pack" buttons
+Album Pack Card, wire "View Pack" buttons
 ═══════════════════════════════════════════════════════════════════════════ */
 function initPackViewer() {
 // Wire up HTML pack cards that have data-pack-id
@@ -835,7 +835,7 @@ strip.addEventListener("click", () => openPackViewer(packId));
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-Coming Soon — Pair View
+Coming Soon, Pair View
 ═══════════════════════════════════════════════════════════════════════════ */
 (function renderComingSoon() {
 const container = document.getElementById("coming-soon-list");

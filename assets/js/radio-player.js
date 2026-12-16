@@ -1,4 +1,4 @@
-/* Awa Sounds Radio — standalone self-injecting player
+/* Awa Sounds Radio, standalone self-injecting player
    Injects HTML + CSS on any page. Skips if #awa-radio-wrap already exists.
    localStorage persistence: saves/restores track, time, volume, genre, state. */
 (function () {
@@ -1026,10 +1026,12 @@ document.getElementById('ar-genres').addEventListener('click', e => {
   else renderList();
 });
 
-/* Minimise */
-minBtn.addEventListener('click', () => { wrap.classList.add('ar-collapsed'); });
+/* Minimise: starts as a small pill, remembers if the visitor opened it */
+(function(){ var wasOpen=false; try{ wasOpen=localStorage.getItem('awa-radio-open')==='1'; }catch(e){} if(!wasOpen) wrap.classList.add('ar-collapsed'); })();
+minBtn.addEventListener('click', () => { wrap.classList.add('ar-collapsed'); try{ localStorage.setItem('awa-radio-open','0'); }catch(e){} });
 pill.addEventListener('click', () => {
   wrap.classList.remove('ar-collapsed');
+  try{ localStorage.setItem('awa-radio-open','1'); }catch(e){}
   sizeAura();
 });
 
@@ -1037,7 +1039,7 @@ pill.addEventListener('click', () => {
 window.addEventListener('beforeunload', saveState);
 
 /* ══════════════════════════════════════
-   INIT — restore state or start fresh
+   INIT, restore state or start fresh
 ══════════════════════════════════════ */
 var saved = loadState();
 
@@ -1062,7 +1064,7 @@ if (saved) {
   if (saved.shuffle) { shuffleMode = true; updateShuffleBtn(); }
   if (saved.repeat && ['all','one'].includes(saved.repeat)) { repeatMode = saved.repeat; updateRepeatBtn(); }
 
-  /* restore track (preload only, don't autoplay — browsers block autoplay without gesture) */
+  /* restore track (preload only, don't autoplay, browsers block autoplay without gesture) */
   var restoreIdx = (typeof saved.idx === 'number' && saved.idx < TRACKS.length) ? saved.idx : 0;
   currentIdx = restoreIdx;
   loadTrack(restoreIdx, false);
