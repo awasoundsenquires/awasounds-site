@@ -320,6 +320,42 @@
     $$(".nav-right .btn-inner").forEach(b => { b.textContent = "Become an Insider"; b.setAttribute("href", "account.html#membership"); });
   })();
 
+
+  /* Menus: staggered reveal indexes, hover to open on desktop, Esc to close, calm mobile sheet */
+  (function menuPolish() {
+    const nl = $(".nav-links");
+    if (!nl) return;
+    const wraps = $$(".awa-tools-wrap", nl);
+    const idx = () => {
+      $$(".awa-tools-menu").forEach(m => $$("a, .atm-coming", m).forEach((e, i) => e.style.setProperty("--i", i)));
+      $$(":scope > a, :scope > .awa-tools-wrap, :scope > .nav-sheet-cta", nl).forEach((e, i) => e.style.setProperty("--i", i));
+    };
+    if (!$(".nav-sheet-cta", nl)) {
+      const cta = document.createElement("a");
+      cta.className = "btn btn-primary nav-sheet-cta";
+      cta.href = "contact.html";
+      cta.textContent = "Submit Demo";
+      nl.appendChild(cta);
+    }
+    idx();
+    const fine = window.matchMedia("(hover:hover) and (pointer:fine) and (min-width:721px)");
+    wraps.forEach(w => {
+      const btn = $(".awa-tools-btn", w), menu = $(".awa-tools-menu", w);
+      if (!btn || !menu) return;
+      let t = null;
+      const open = () => { clearTimeout(t); $$(".awa-tools-menu.open").forEach(x => { if (x !== menu) x.classList.remove("open"); }); menu.classList.add("open"); btn.setAttribute("aria-expanded", "true"); };
+      const close = () => { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+      w.addEventListener("mouseenter", () => { if (fine.matches) open(); });
+      w.addEventListener("mouseleave", () => { if (fine.matches) { t = setTimeout(close, 150); } });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { $$(".awa-tools-menu.open").forEach(m => m.classList.remove("open")); nl.classList.remove("open"); document.body.classList.remove("nav-open"); const b = $(".burger"); if (b) b.classList.remove("active"); }
+    });
+    const burger = $(".burger");
+    if (burger) burger.addEventListener("click", () => setTimeout(() => document.body.classList.toggle("nav-open", nl.classList.contains("open")), 0));
+    $$("a", nl).forEach(a => a.addEventListener("click", () => document.body.classList.remove("nav-open")));
+  })();
+
   /* Video bands carry one clear next step */
   (function bandLinks() {
     const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";

@@ -21,7 +21,7 @@
         clip:        'assets/img/beatstore-scroll.mp4',
         clipMobile:  'assets/img/beatstore-scroll.mp4',
         scroll: 1.8, linger: 0.4,
-        accent:  '#d9c38f',
+        accent:  '#c9ced6',
         eyebrow: 'Awa Sounds Production',
         title:   "This isn't\na catalogue.",
         body:    "It's a sound waiting for the right artist. Every beat in this store was made in-house, no loops, no stock, no licensing to six other artists. Find yours.",

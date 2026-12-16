@@ -120,7 +120,7 @@
       const played = x <= cx;
       if (played) {
         const g = ctx.createLinearGradient(0, y, 0, y + bh);
-        g.addColorStop(0, "#f7ecc7"); g.addColorStop(1, "#b9975a");
+        g.addColorStop(0, "#f6f8fb"); g.addColorStop(1, "#8e95a6");
         ctx.fillStyle = g;
       } else {
         ctx.fillStyle = "rgba(198,204,212,0.16)";

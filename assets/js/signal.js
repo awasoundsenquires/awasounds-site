@@ -75,7 +75,7 @@
     db.from("signal_analytics").insert({ user_id: profile.id, event_type: "view" }).then(() => {});
 
     /* 6. Accent color */
-    const accent = signal.accent_color || "#d9c38f";
+    const accent = signal.accent_color || "#c9ced6";
     document.documentElement.style.setProperty("--signal-accent", accent);
 
     /* 7. Build DOM */

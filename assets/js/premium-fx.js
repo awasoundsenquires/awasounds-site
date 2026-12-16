@@ -32,7 +32,7 @@
       const accent = getComputedStyle(document.documentElement)
         .getPropertyValue('--sw-accent').trim() ||
         getComputedStyle(document.documentElement)
-        .getPropertyValue('--gold').trim() || '#d9c38f';
+        .getPropertyValue('--gold').trim() || '#c9ced6';
       dot.style.background  = accent;
       ring.style.borderColor = accent;
     };
@@ -143,11 +143,11 @@
 
     const PALETTE = [
       { sel: '.hero-section, #hero',          accent: '#c9ced6' },
-      { sel: '.label-section, #label',        accent: '#d9c38f' },
+      { sel: '.label-section, #label',        accent: '#c9ced6' },
       { sel: '.roster-section, #roster',      accent: '#8caade' },
       { sel: '.services-section, #services',  accent: '#c9ced6' },
       { sel: '.releases-section, #releases',  accent: '#a0c88a' },
-      { sel: '.store-teaser, #store-teaser',  accent: '#d9c38f' },
+      { sel: '.store-teaser, #store-teaser',  accent: '#c9ced6' },
     ];
 
     PALETTE.forEach(({ sel, accent }) => {
@@ -159,8 +159,8 @@
         end: 'bottom 40%',
         onEnter:      () => gsap.to(document.documentElement, { '--gold': accent, duration: 1.2, ease: 'power1.inOut', overwrite: 'auto' }),
         onEnterBack:  () => gsap.to(document.documentElement, { '--gold': accent, duration: 1.2, ease: 'power1.inOut', overwrite: 'auto' }),
-        onLeave:      () => gsap.to(document.documentElement, { '--gold': '#d9c38f', duration: 1.2, ease: 'power1.inOut', overwrite: 'auto' }),
-        onLeaveBack:  () => gsap.to(document.documentElement, { '--gold': '#d9c38f', duration: 1.2, ease: 'power1.inOut', overwrite: 'auto' }),
+        onLeave:      () => gsap.to(document.documentElement, { '--gold': '#c9ced6', duration: 1.2, ease: 'power1.inOut', overwrite: 'auto' }),
+        onLeaveBack:  () => gsap.to(document.documentElement, { '--gold': '#c9ced6', duration: 1.2, ease: 'power1.inOut', overwrite: 'auto' }),
       });
     });
   }
@@ -228,12 +228,12 @@
     }
     .pfx-cursor-dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--gold, #d9c38f);
+      background: var(--gold, #c9ced6);
       mix-blend-mode: difference;
     }
     .pfx-cursor-ring {
       width: 36px; height: 36px; border-radius: 50%;
-      border: 1.5px solid var(--gold, #d9c38f);
+      border: 1.5px solid var(--gold, #c9ced6);
       opacity: 0.55;
       transition: transform 0.18s cubic-bezier(.22,1,.36,1), opacity 0.2s;
     }
@@ -245,12 +245,12 @@
     }
     .cover-card:hover, .beat-card:hover, .artist:hover {
       box-shadow: 0 18px 52px rgba(0,0,0,.55),
-                  0 0 32px color-mix(in srgb, var(--gold, #d9c38f) 18%, transparent);
+                  0 0 32px color-mix(in srgb, var(--gold, #c9ced6) 18%, transparent);
     }
     .eq { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
     .eq i {
       display: inline-block; width: 3px; border-radius: 2px;
-      background: var(--gold, #d9c38f);
+      background: var(--gold, #c9ced6);
       animation: pfx-eq-bar 0.9s ease-in-out infinite alternate;
     }
     .eq i:nth-child(1) { height: 6px;  animation-delay: 0s; }

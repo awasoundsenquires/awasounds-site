@@ -601,7 +601,7 @@
     } else {
       box.innerHTML = `<div class="member-offer">
         <div class="member-price"><s style="opacity:.5;font-size:.75em">£9.99</s>&nbsp;£${CFG.membershipPrice || 4.99}<small>/month</small></div>
-        <small style="display:block;color:var(--gold,#d9c38f);opacity:.85;font-size:.78rem;margin-bottom:8px">Price reduced for the first 100 Insiders</small>
+        <small style="display:block;color:var(--gold,#c9ced6);opacity:.85;font-size:.78rem;margin-bottom:8px">Price reduced for the first 100 Insiders</small>
         <ul>
           <li><b>30% off all cover art</b></li>
           <li>15% off every beat license</li>
@@ -662,7 +662,7 @@
   }
 
   /* ── The Signal editor ───────────────────────────────────────── */
-  let SIGNAL_DATA = { template: "the-drop", accent_color: "#d9c38f", blocks: [], published: false };
+  let SIGNAL_DATA = { template: "the-drop", accent_color: "#c9ced6", blocks: [], published: false };
 
   async function initSignalEditor() {
     const isMem = AWAAuth.isMember();
@@ -682,7 +682,7 @@
     const { data } = await client().from("signal_pages").select("*").eq("user_id", uid()).maybeSingle();
     if (data) {
       SIGNAL_DATA.template     = data.template || "the-drop";
-      SIGNAL_DATA.accent_color = data.accent_color || "#d9c38f";
+      SIGNAL_DATA.accent_color = data.accent_color || "#c9ced6";
       SIGNAL_DATA.published    = data.published || false;
       try { SIGNAL_DATA.blocks = JSON.parse(data.blocks || "[]"); } catch(e) { SIGNAL_DATA.blocks = []; }
       updateSignalStatus();

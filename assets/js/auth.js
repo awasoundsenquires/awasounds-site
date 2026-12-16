@@ -168,8 +168,8 @@
           <label>Password
             <input type="password" name="password" required minlength="6" autocomplete="current-password" placeholder="6+ characters">
           </label>
-          <label class="auth-newsletter" style="display:none;flex-direction:row;align-items:flex-start;gap:8px;background:rgba(217,195,143,.07);border:1px solid rgba(217,195,143,.2);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:11.5px;color:#8888aa;line-height:1.5">
-            <input type="checkbox" name="newsletter" checked style="margin-top:2px;flex:0 0 auto;accent-color:#d9c38f">
+          <label class="auth-newsletter" style="display:none;flex-direction:row;align-items:flex-start;gap:8px;background:rgba(201,206,214,.07);border:1px solid rgba(201,206,214,.2);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:11.5px;color:#8888aa;line-height:1.5">
+            <input type="checkbox" name="newsletter" checked style="margin-top:2px;flex:0 0 auto;accent-color:#c9ced6">
             <span>Keep me updated, promo codes, beat drops, auction reminders and exclusive discounts. No spam, unsubscribe any time.</span>
           </label>
           <p class="auth-error" role="alert"></p>
