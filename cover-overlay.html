@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,700&family=Oswald:wght@600&family=Dancing+Script:wght@700&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css"/>
 <style>
-:root{--bg:#07070f;--bg2:#0e0e1c;--bg3:#151526;--bg4:#1c1c32;--line:#222238;--muted:#3a3a60;--silver:#7070a0;--text:#b0b0d0;--hi:#e0e0f0;--gold:#e0a030;--gold2:rgba(224,160,48,.12)}
+:root{--bg:#07070f;--bg2:#0e0e1c;--bg3:#151526;--bg4:#1c1c32;--line:#222238;--muted:#3a3a60;--silver:#7070a0;--text:#b0b0d0;--hi:#e0e0f0;--gold:#c9ced6;--gold2:rgba(201,206,214,.12)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow:hidden}
 
@@ -15,12 +15,12 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space 
 .nav{background:var(--bg2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;height:52px;flex-shrink:0}
 .nav-brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;text-decoration:none}
 .nav-title{font-size:16px;font-weight:700;color:var(--hi)}
-.badge{font-size:9px;background:var(--gold2);color:var(--gold);border:1px solid rgba(224,160,48,.3);border-radius:100px;padding:3px 9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.badge{font-size:9px;background:var(--gold2);color:var(--gold);border:1px solid rgba(201,206,214,.3);border-radius:100px;padding:3px 9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
 .btn-sm{padding:7px 14px;border-radius:7px;font-size:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;letter-spacing:.04em;transition:.15s;border:none}
 .btn-ghost{background:none;border:1px solid var(--line);color:var(--silver)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn-gold{background:linear-gradient(135deg,#e0a030,#b07020);color:#040200;text-transform:uppercase}
+.btn-gold{background:linear-gradient(135deg,#c9ced6,#8e95a6);color:#040200;text-transform:uppercase}
 .btn-gold:hover{filter:brightness(1.1)}
 .btn-gold:disabled{opacity:.4;cursor:not-allowed;filter:none}
 
@@ -77,7 +77,7 @@ input[type=range]{accent-color:var(--gold);width:100%;cursor:pointer;margin-top:
 .drag-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);letter-spacing:.05em;pointer-events:none;opacity:.7}
 
 /* Enquiry banner */
-.enq-banner{margin:16px;border-radius:10px;background:linear-gradient(135deg,rgba(224,160,48,.08),rgba(224,160,48,.03));border:1px solid rgba(224,160,48,.18);padding:14px}
+.enq-banner{margin:16px;border-radius:10px;background:linear-gradient(135deg,rgba(201,206,214,.08),rgba(201,206,214,.03));border:1px solid rgba(201,206,214,.18);padding:14px}
 .enq-banner h4{font-size:13px;color:var(--gold);margin-bottom:6px}
 .enq-banner p{font-size:11px;color:var(--silver);line-height:1.6;margin-bottom:10px}
 .enq-banner .btn-gold{width:100%;display:block;text-align:center;text-decoration:none;padding:9px;font-size:11px;border-radius:7px}
@@ -91,7 +91,7 @@ input[type=range]{accent-color:var(--gold);width:100%;cursor:pointer;margin-top:
 #gate{position:fixed;inset:0;background:rgba(7,7,15,.96);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
 #gate h2{font-size:22px;color:var(--hi)}
 #gate p{color:var(--silver);max-width:360px;line-height:1.6;font-size:13px}
-.g-btn-gold{background:linear-gradient(135deg,#e0a030,#b07020);color:#040200;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:none;border-radius:9px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.g-btn-gold{background:linear-gradient(135deg,#c9ced6,#8e95a6);color:#040200;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:none;border-radius:9px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block}
 .g-btn-ghost{background:none;border:1px solid var(--line);color:var(--silver);font-size:12px;border-radius:8px;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-block}
 
 /* Save slots */
@@ -165,7 +165,7 @@ input[type=range]{accent-color:var(--gold);width:100%;cursor:pointer;margin-top:
     <div class="enq-banner">
       <h4>Want the original style?</h4>
       <p>Our covers come with bespoke typography and treatment. To get your artist name and song title rendered in the <em>exact same style</em> as the original design, matching fonts, effects, spacing, request a custom text addition from our team.</p>
-      <p style="margin-top:6px;margin-bottom:10px;font-size:10px;color:rgba(224,160,48,.6)">This is a paid service. Pricing depends on complexity (usually &#xA3;10-25). Turnaround: 24-48h.</p>
+      <p style="margin-top:6px;margin-bottom:10px;font-size:10px;color:rgba(201,206,214,.6)">This is a paid service. Pricing depends on complexity (usually &#xA3;10-25). Turnaround: 24-48h.</p>
       <a href="contact.html?subject=Custom+Text+Addition&body=Cover+ID:+[your+cover]%0AArtist+Name:+%0ASong+Title:+" class="btn-gold btn-sm" style="display:block;text-align:center;text-decoration:none;font-size:11px;padding:9px;border-radius:7px;letter-spacing:.05em;text-transform:uppercase">Request Custom Text →</a>
     </div>
   </div>
@@ -217,7 +217,7 @@ const FONTS = [
   { value:"'Rajdhani', sans-serif",          label:"Rajdhani"       },
 ];
 
-const PRESET_COLORS = ["#ffffff","#f0e090","#e0a030","#b0c0e0","#c0c0c0","#1a1a2a","#e87070","#7fefb0"];
+const PRESET_COLORS = ["#ffffff","#f0e090","#c9ced6","#b0c0e0","#c0c0c0","#1a1a2a","#e87070","#7fefb0"];
 
 // ── Canvas scaling ────────────────────────────────────────────────────────
 function scaleCanvas(){
@@ -276,7 +276,7 @@ function draw(){
       const m = ctx.measureText(L.text||"");
       const th = L.size * 1.1;
       const left = L.align==="center" ? L.x-m.width/2 : L.align==="right" ? L.x-m.width : L.x;
-      ctx.strokeStyle="rgba(224,160,48,.7)"; ctx.lineWidth=2; ctx.setLineDash([6,4]);
+      ctx.strokeStyle="rgba(201,206,214,.7)"; ctx.lineWidth=2; ctx.setLineDash([6,4]);
       ctx.strokeRect(left-6, L.y-th/2-4, m.width+12, th+8);
       ctx.setLineDash([]);
     }

@@ -32,7 +32,7 @@
   z-index: 2;
 }
 .pq-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint, #3a3a60); }
-.pq-prog  { font-size: 10px; font-weight: 700; color: var(--gold, #e0a030); font-family: 'Space Grotesk', sans-serif; }
+.pq-prog  { font-size: 10px; font-weight: 700; color: var(--gold, #c9ced6); font-family: 'Space Grotesk', sans-serif; }
 
 .pq-list  { display: flex; flex-direction: column; padding: 8px 0; }
 .pq-item  {
@@ -42,30 +42,30 @@
   transition: background .15s;
   position: relative;
 }
-.pq-item.pq-live   { background: rgba(224,160,48,.07); border-left-color: var(--gold, #e0a030); }
+.pq-item.pq-live   { background: rgba(201,206,214,.07); border-left-color: var(--gold, #c9ced6); }
 .pq-item.pq-sold   { opacity: .45; }
 .pq-item.pq-passed { opacity: .3; }
 
 .pq-pos   { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; color: var(--faint, #555); min-width: 18px; text-align: center; }
-.pq-live .pq-pos { color: var(--gold, #e0a030); }
+.pq-live .pq-pos { color: var(--gold, #c9ced6); }
 
 .pq-thumb {
   width: 36px; height: 36px; border-radius: 6px;
   background: #1a1a2e; flex-shrink: 0;
   border: 1px solid var(--line, #222238);
 }
-.pq-live .pq-thumb { border-color: var(--gold, #e0a030); }
+.pq-live .pq-thumb { border-color: var(--gold, #c9ced6); }
 
 .pq-info { flex: 1; min-width: 0; }
 .pq-name { font-size: 11px; font-weight: 600; color: var(--hi, #e0e0f0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pq-meta { font-size: 10px; color: var(--faint, #555); margin-top: 1px; }
-.pq-live .pq-meta { color: var(--gold, #e0a030); font-weight: 700; }
+.pq-live .pq-meta { color: var(--gold, #c9ced6); font-weight: 700; }
 .pq-sold .pq-meta { color: #4ecf7f; }
 
 .pq-live-dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--gold, #e0a030);
-  box-shadow: 0 0 8px var(--gold, #e0a030);
+  background: var(--gold, #c9ced6);
+  box-shadow: 0 0 8px var(--gold, #c9ced6);
   animation: pqdot .9s ease-in-out infinite alternate;
   flex-shrink: 0;
 }
@@ -83,8 +83,8 @@
 .sesh-track {
   flex: 1; height: 4px; background: var(--line, #222238); border-radius: 2px; overflow: hidden;
 }
-.sesh-fill  { height: 100%; background: var(--gold, #e0a030); border-radius: 2px; transition: width .6s ease; }
-.sesh-label { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--gold, #e0a030); white-space: nowrap; font-size: 11px; }
+.sesh-fill  { height: 100%; background: var(--gold, #c9ced6); border-radius: 2px; transition: width .6s ease; }
+.sesh-label { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--gold, #c9ced6); white-space: nowrap; font-size: 11px; }
 
 /* Timer urgency */
 .auction-timer-block.timer-urgent #timer-m,
@@ -95,9 +95,9 @@
 /* 5-min pill badge */
 .item-duration-badge {
   display: inline-flex; align-items: center; gap: 5px;
-  background: rgba(224,160,48,.12);
-  border: 1px solid rgba(224,160,48,.25);
-  color: var(--gold, #e0a030);
+  background: rgba(201,206,214,.12);
+  border: 1px solid rgba(201,206,214,.25);
+  color: var(--gold, #c9ced6);
   border-radius: 100px; padding: 3px 10px;
   font-size: 10px; font-weight: 700; letter-spacing: .06em;
   font-family: 'Space Grotesk', sans-serif;
@@ -127,16 +127,16 @@
 }
 .wo-badge {
   font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 800;
-  letter-spacing: .2em; color: var(--gold, #e0a030);
-  border: 1px solid rgba(224,160,48,.4); padding: 6px 22px; border-radius: 100px;
+  letter-spacing: .2em; color: var(--gold, #c9ced6);
+  border: 1px solid rgba(201,206,214,.4); padding: 6px 22px; border-radius: 100px;
 }
 .wo-winner {
   font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 4vw, 48px); font-weight: 700; color: #e0e0f0;
 }
-.wo-at { font-size: 15px; color: rgba(224,160,48,.8); font-family: 'Space Grotesk', sans-serif; }
+.wo-at { font-size: 15px; color: rgba(201,206,214,.8); font-family: 'Space Grotesk', sans-serif; }
 .wo-count {
   font-family: 'Space Grotesk', sans-serif; font-size: clamp(80px, 14vw, 130px);
-  font-weight: 700; color: var(--gold, #e0a030); line-height: 1; transition: opacity .15s;
+  font-weight: 700; color: var(--gold, #c9ced6); line-height: 1; transition: opacity .15s;
 }
 .wo-next {
   font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 5vw, 56px);
