@@ -190,7 +190,7 @@ const SOCIAL_ICONS = {
 
 // ── Render profile from data ──────────────────────────────────────────────
 function renderProfile(p){
-  document.title = `${p.display_name||p.username} &#x2014; Awa Sounds`;
+  document.title = `${p.display_name||p.username}, Awa Sounds`;
   document.getElementById("profile-name").textContent = p.display_name || p.username || "Artist";
   document.getElementById("profile-genre").textContent = p.genre || "";
   document.getElementById("profile-bio").textContent = p.bio || "";

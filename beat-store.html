@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/css/roulette.css"/>
 <style>
 /* ═══════════════════════════════════════
-   BEAT STORE &#x2014; SCROLL CINEMA
+   BEAT STORE, SCROLL CINEMA
    Technique: video.currentTime driven by
    scroll position (the scroll wheel IS
    the playhead through the studio walk-in)
@@ -23,7 +23,7 @@
   height: 400vh;
 }
 
-/* Sticky frame &#x2014; pinned to viewport while user scrolls 400vh */
+/* Sticky frame, pinned to viewport while user scrolls 400vh */
 .bs-cinema-sticky {
   position: sticky;
   top: 0;
@@ -61,7 +61,7 @@
   pointer-events: none;
 }
 
-/* Title block &#x2014; visible at start, fades as you scroll deeper */
+/* Title block, visible at start, fades as you scroll deeper */
 .bs-enter-text {
   position: absolute;
   top: 50%;
@@ -124,7 +124,7 @@
   100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
 }
 
-/* "Step inside" text &#x2014; appears mid-scroll */
+/* "Step inside" text, appears mid-scroll */
 .bs-walk-text {
   position: absolute;
   bottom: 88px;
@@ -140,7 +140,7 @@
 
 
 /* ═══════════════════════════════════════
-   BEAT ROOM &#x2014; STUDIO INTERIOR
+   BEAT ROOM, STUDIO INTERIOR
 ═══════════════════════════════════════ */
 .studio-room {
   background: #06060a;
@@ -149,7 +149,7 @@
   padding-top: 0;
 }
 
-/* Converging light rails &#x2014; showroom effect */
+/* Converging light rails, showroom effect */
 .studio-rails {
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -222,6 +222,7 @@
   .bs-scroll-line { animation: none; }
 }
 /* ─── Section Video Strip (SVS) ─── */
+.skip-beats{position:absolute;top:104px;right:max(24px,4vw);z-index:60;padding:10px 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(5,5,8,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e8eaf0;text-decoration:none}.skip-beats:hover,.skip-beats:focus-visible{border-color:rgba(255,255,255,.7)}#beat-list{scroll-margin-top:120px}
 .svs{position:relative;width:100%;height:220px;overflow:hidden;background:#050508}
 .svs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .svs-cover{position:absolute;inset:0;background:linear-gradient(to bottom,var(--bg) 0%,transparent 28%,transparent 72%,var(--bg) 100%)}
@@ -236,13 +237,14 @@
 <div class="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="roster.html">Roster</a><a href="releases.html">Releases</a><a href="beat-store.html">Beat Store</a><a href="cover-store.html">Cover Art</a><a href="vault-drop.html">Vault Drop</a><a href="studio.html">Studio</a><a href="lyric-studio.html">Lyric Studio</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
 <div class="nav-right"><a href="contact.html" class="btn btn-ghost btn-inner nav-cta">Join the Inner Circle</a><a href="contact.html" class="btn btn-primary nav-cta">Submit Demo</a><button class="burger" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
 
-<!-- ═══ CINEMATIC SCROLL WORLD &#x2014; Apple-style studio entrance ═══ -->
+<!-- ═══ CINEMATIC SCROLL WORLD, Apple-style studio entrance ═══ -->
+<a class="skip-beats" href="#beat-list">Skip to beats</a>
 <div id="beat-world"></div>
 
 <!-- Gradient bridge: cinema world → studio room -->
 <div style="height:120px;background:linear-gradient(to bottom,#000 0%,#06060a 100%);margin-top:-2px"></div>
 
-<!-- Legacy scroll cinema &#x2014; kept as invisible fallback markup only
+<!-- Legacy scroll cinema, kept as invisible fallback markup only
 <div class="bs-scroll-cinema" style="display:none">
   <div class="bs-cinema-sticky">
     <div class="bs-cinema-overlay">
@@ -373,7 +375,7 @@
 <script src="assets/js/beat-cinema.js"></script>
 <script src="assets/js/radio-player.js"></script>
 <script>
-/* ═══ Beat Store &#x2014; legacy stagger kept for studio-room cards ═══ */
+/* ═══ Beat Store, legacy stagger kept for studio-room cards ═══ */
 (function(){
   if(typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
   gsap.registerPlugin(ScrollTrigger);

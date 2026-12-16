@@ -744,7 +744,7 @@ function checkAccess(){
     const ctaP = document.getElementById('gate-cta-primary');
     const ctaS = document.getElementById('gate-cta-secondary');
     if(title) title.textContent = 'Create an Account to Get Started';
-    if(desc) desc.textContent = 'Lyric Studio is exclusively for Awa Sounds Insider members. Step 1 is free \u2014 just sign up.';
+    if(desc) desc.textContent = 'Lyric Studio is exclusively for Awa Sounds Insider members. Step 1 is free, just sign up.';
     if(ctaP){ ctaP.textContent = 'Create Free Account'; ctaP.href='#'; ctaP.onclick=(e)=>{ e.preventDefault(); window.AWAAuth&&window.AWAAuth.openModal('Create a free account to access Lyric Studio.'); }; }
     if(ctaS){ ctaS.textContent = 'Already have an account? Sign in'; ctaS.href='#'; ctaS.onclick=(e)=>{ e.preventDefault(); window.AWAAuth&&window.AWAAuth.openModal(); }; }
     gate.style.display='flex'; return false;
@@ -757,9 +757,9 @@ function checkAccess(){
     const desc = document.getElementById('gate-desc');
     const ctaP = document.getElementById('gate-cta-primary');
     const ctaS = document.getElementById('gate-cta-secondary');
-    if(title) title.textContent = "You're In \u2014 Upgrade to Unlock";
+    if(title) title.textContent = "You're In, Upgrade to Unlock";
     if(desc) desc.textContent = "You have a free account. Upgrade to Insider for \u00A34.99/mo and get instant access to Lyric Studio and everything else.";
-    if(ctaP){ ctaP.textContent = 'Upgrade to Insider \u2014 \u00A34.99/mo'; ctaP.href='account.html#membership'; ctaP.onclick=null; }
+    if(ctaP){ ctaP.textContent = 'Upgrade to Insider, \u00A34.99/mo'; ctaP.href='account.html#membership'; ctaP.onclick=null; }
     if(ctaS){ ctaS.textContent = 'What do I get?'; ctaS.href='account.html#membership'; ctaS.onclick=null; }
     gate.style.display='flex'; return false;
   }
@@ -896,7 +896,7 @@ function fillCovers(){
   const sel = document.getElementById('cover-sel');
   (window.AWA?.covers||[]).filter(c=>!c.auctionOnly).forEach(c=>{
     const o = document.createElement('option');
-    o.value=c.id; o.textContent=c.title+' \u2014 '+c.sub; sel.appendChild(o);
+    o.value=c.id; o.textContent=c.title+', '+c.sub; sel.appendChild(o);
   });
 }
 
@@ -1107,7 +1107,7 @@ function wireUI(){
   document.getElementById('hf-copy').addEventListener('click',()=>{
     const t=document.getElementById('hf-txt').textContent;
     navigator.clipboard?.writeText(t).catch(()=>{});
-    toast('Prompt copied \u2014 paste into your video tool','ok');
+    toast('Prompt copied, paste into your video tool','ok');
   });
 }
 
@@ -2186,7 +2186,7 @@ function refreshSlotUI(){
     if(raw){
       try{
         const d=JSON.parse(raw);
-        const date = d.savedAt ? new Date(d.savedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '\u2014';
+        const date = d.savedAt ? new Date(d.savedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '-';
         pill.innerHTML=`<span class="slot-dot"></span>${d.name||'Slot '+(i+1)} <span style="font-size:9px;opacity:.6">${date}</span>`;
         pill.classList.remove('empty');
       }catch(e){ pill.textContent='Slot '+(i+1); pill.classList.add('empty'); }
@@ -2202,7 +2202,7 @@ function refreshSlotUI(){
     if(!ep) continue;
     const raw = localStorage.getItem(STORE_PREFIX+i);
     if(raw && i!==activeSlot){
-      try{ const d=JSON.parse(raw); ep.textContent='Slot '+(i+1)+' \u2014 '+d.name; } catch(e){ ep.textContent='Slot '+(i+1); }
+      try{ const d=JSON.parse(raw); ep.textContent='Slot '+(i+1)+', '+d.name; } catch(e){ ep.textContent='Slot '+(i+1); }
       ep.classList.remove('disabled-slot');
     } else if(!raw){
       ep.textContent='Slot '+(i+1)+' (empty)'; ep.classList.remove('disabled-slot');
