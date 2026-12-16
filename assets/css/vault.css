@@ -16,12 +16,12 @@
   border-radius: 2px; overflow: hidden;
 }
 .cqp-fill {
-  height: 100%; background: var(--gold, #e0a030);
+  height: 100%; background: var(--gold, #c9ced6);
   border-radius: 2px; transition: width .6s ease;
 }
 .cqp-label {
   font-size: 10px; font-weight: 700;
-  color: var(--gold, #e0a030);
+  color: var(--gold, #c9ced6);
   font-family: var(--ff-display, 'Space Grotesk', sans-serif);
   white-space: nowrap;
 }
@@ -48,7 +48,7 @@
 /* ── Vault hero ─────────────────────────────────────────── */
 .vault-hero {
   padding: 120px 0 60px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(217,195,143,.06) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,206,214,.06) 0%, transparent 70%);
   text-align: center;
 }
 .vault-badge {
@@ -69,7 +69,7 @@
   border-radius: 100px; cursor: pointer; transition: .2s;
 }
 .vault-tab.on {
-  background: var(--gold-grad, linear-gradient(135deg,#d9c38f,#b9975a));
+  background: var(--gold-grad, linear-gradient(135deg,#c9ced6,#8e95a6));
   color: #161206; border-color: transparent; font-weight: 600;
 }
 
@@ -138,7 +138,7 @@
 .credit-pack.featured { border-color: var(--gold-lo); }
 .pack-badge {
   position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-  background: var(--gold-grad, linear-gradient(135deg,#d9c38f,#b9975a)); color: #161206;
+  background: var(--gold-grad, linear-gradient(135deg,#c9ced6,#8e95a6)); color: #161206;
   font-size: 10px; font-weight: 700; padding: 3px 12px; border-radius: 100px;
   text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
 }
@@ -216,7 +216,7 @@
   display: flex; align-items: center; gap: 10px; font-size: 13px;
   padding: 8px 10px; border-radius: 8px; background: var(--bg-3);
 }
-.bid-row-item.winning { background: rgba(217,195,143,.08); border: 1px solid var(--gold-lo); }
+.bid-row-item.winning { background: rgba(201,206,214,.08); border: 1px solid var(--gold-lo); }
 .bid-user { flex: 1; color: var(--muted); }
 .bid-amt { font-family: var(--ff-display); font-size: 15px; color: var(--silver-hi); }
 .bid-time { font-size: 11px; color: var(--faint); }
